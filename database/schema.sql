@@ -71,28 +71,4 @@ CREATE TABLE transacciones (
     INDEX idx_fecha_transaccion (fecha_transaccion)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- =====================================================
--- DATOS DE EJEMPLO (Opcional)
--- =====================================================
 
--- Usuario de ejemplo (DNI: 12345678, Password: 123456789)
-INSERT INTO usuarios (tipo_documento, numero_documento, contraseña) 
-VALUES ('DNI', '12345678', '$2b$10$9L7L9L7L9L7L9L7L9L7L9'); -- Hash bcrypt de ejemplo
-
--- Afiliación de ejemplo
-INSERT INTO afiliaciones (tipo_documento, numero_documento, nombre_completo, tipo_cuenta, email, telefono, contraseña, acepta_terminos, estado)
-VALUES ('DNI', '87654321', 'Juan Pérez García', 'CORRIENTE', 'juan.perez@example.com', '912345678', '$2b$10$9L7L9L7L9L7L9L7L9L7L9', TRUE, 'aprobado');
-
--- Cuentas de ejemplo
-INSERT INTO cuentas (usuario_id, tipo_cuenta, numero_cuenta, saldo_contable, saldo_disponible, estado)
-VALUES 
-    (1, 'Cuenta Corriente', '0011-0579-0242528408', 0.00, 0.00, 'activa'),
-    (1, 'Cuenta Digital', '0011-0814-0268395933', 494.71, 361.21, 'activa');
-
--- =====================================================
--- VERIFICAR LA ESTRUCTURA CREADA
--- =====================================================
--- SELECT * FROM usuarios;
--- SELECT * FROM afiliaciones;
--- SELECT * FROM cuentas;
--- SELECT * FROM transacciones;
